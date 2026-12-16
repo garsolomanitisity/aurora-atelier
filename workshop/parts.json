@@ -1,0 +1,133 @@
+{
+  "components": 1228,
+  "vertices": 54931,
+  "keys": 1684,
+  "encodedVertices": 57905,
+  "triangles": 87322,
+  "rawBytes": 3006938,
+  "packedBytes": 1188780,
+  "scriptBytes": 1588447,
+  "hash": "4031db7a541727411bf6dd5e44bc4f7d6be96ecfd67d39d23bb4bea2fa2d08d9",
+  "groups": [
+    [
+      "back",
+      "rubber",
+      897,
+      1464
+    ],
+    [
+      "back",
+      "trim",
+      2770,
+      3064
+    ],
+    [
+      "backBrake",
+      "trim",
+      96,
+      136
+    ],
+    [
+      "body",
+      "glass",
+      1922,
+      3300,
+      1372,
+      2340
+    ],
+    [
+      "body",
+      "lit",
+      356,
+      380
+    ],
+    [
+      "body",
+      "paint",
+      14510,
+      26108
+    ],
+    [
+      "body",
+      "pilot",
+      962,
+      1496,
+      0,
+      0
+    ],
+    [
+      "body",
+      "plate",
+      4,
+      2
+    ],
+    [
+      "body",
+      "service",
+      3668,
+      4092,
+      0,
+      0
+    ],
+    [
+      "body",
+      "tail",
+      1286,
+      1384
+    ],
+    [
+      "body",
+      "trim",
+      25616,
+      38128,
+      19891,
+      30274
+    ],
+    [
+      "body",
+      "vent",
+      501,
+      752
+    ],
+    [
+      "body",
+      "wiper",
+      318,
+      604,
+      0,
+      0
+    ],
+    [
+      "front",
+      "rubber",
+      897,
+      1464
+    ],
+    [
+      "front",
+      "trim",
+      2770,
+      3064
+    ],
+    [
+      "frontBrake",
+      "trim",
+      96,
+      136
+    ],
+    [
+      "sport",
+      "trim",
+      524,
+      668,
+      376,
+      396
+    ],
+    [
+      "wing",
+      "trim",
+      712,
+      1080
+    ]
+  ]
+}

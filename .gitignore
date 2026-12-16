@@ -1,0 +1,9 @@
+/lab/*
+!/lab/version.cjs
+!/lab/safety.cjs
+*.blend*
+*.zip
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

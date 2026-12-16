@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AURORA 5  /  Atelier</title>
+<style>
+html,body{margin:0;overflow:hidden;background:#0d171e;color:#fff;font:16px 'Segoe UI',sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{pointer-events:none}
+#splash{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 100%,#b65b39 0,#502f32 21%,#162a37 60%,#101921 95%);display:grid;place-items:center;text-align:center}
+b{font-size:clamp(36px,7vw,124px);font-style:italic;letter-spacing:.16em}small{display:block;letter-spacing:.32em;color:#ffce92;margin:20px}#error{white-space:pre-wrap;max-width:850px}
+</style>
+<canvas id="game"></canvas><canvas id="hud"></canvas>
+<div id="splash"><div><b>AURORA</b><small>COSTA DI SOLE &nbsp; / &nbsp; ITALIA</small><p id="error">Preparing the coast…</p></div></div>
+<script>
+function fail(e){
+ document.getElementById('splash').style.display='grid';
+ document.getElementById('error').textContent=String(e.stack||e);
+ if(window.report)report({error:String(e.stack||e)})
+}
+window.onerror=(a,b,c,d,e)=>fail(e||a);
+window.onunhandledrejection=e=>fail(e.reason)
+</script>
+<script src="src/three.min.js"></script>
+<script src="assets/coast.js"></script>
+<script src="assets/paving.js"></script>
+<script src="assets/ink.js"></script>
+<script src="src/markings.js"></script>
+<script src="assets/skies.js"></script>
+<script src="assets/voice.js"></script>
+<script src="src/materials.js"></script>
+<script src="src/region.js"></script>
+<script src="src/route.js"></script>
+<script src="src/bumper.js"></script><script src="src/hull.js"></script>
+<script src="src/contact.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/render.js"></script>
+<script src="src/mesh.js"></script>
+<script src="src/horizon.js"></script>
+<script src="src/sun.js"></script>
+<script src="src/cluster.js"></script><script src="src/packing.js"></script><script src="src/staging.js"></script>
+<script src="src/wetcoat.js"></script><script src="src/crystal.js"></script><script src="src/impacts.js"></script>
+<script src="src/atelier.js"></script>
+<script src="src/design.js"></script>
+<script src="assets/eyes.js"></script><script src="src/visibility.js"></script>
+<script src="assets/vela.js"></script><script src="assets/fold.js"></script>
+<script src="src/breakaway.js"></script>
+<script src="src/fold.js"></script><script src="src/velamotion.js"></script>
+<script src="src/car.js"></script>
+<script src="src/nerea.js"></script>
+<script src="src/shops.js"></script>
+<script src="src/village.js"></script><script src="src/harbor.js"></script><script src="src/plants.js"></script><script src="src/events.js"></script>
+<script src="src/traffic.js"></script><script src="src/paddock.js"></script><script src="src/localcars.js"></script><script src="src/replay.js"></script>
+<script src="src/pace.js"></script><script src="src/fx.js"></script>
+<script src="src/audio.js"></script><script src="src/hud.js"></script><script src="src/reflections.js"></script><script src="src/finish.js"></script><script src="src/coast.js"></script><script src="src/navigation.js"></script><script src="src/atlas.js"></script>
+<script src="src/tours.js"></script><script src="src/hands.js"></script>
+<script src="src/interior.js"></script>
+<script src="src/coachwork.js"></script><script src="src/instruments.js"></script>
+<script src="src/strada.js"></script><script src="src/driverseat.js"></script><script src="src/cabin.js"></script><!-- extras -->
+<script src="src/water.js"></script>
+<script src="src/headlamps.js"></script><script src="src/lamps.js"></script><script src="src/showers.js"></script>
+<script src="src/weather.js"></script>
+<script src="src/course.js"></script><script src="src/stunt.js"></script><script src="src/club.js"></script><script src="src/prova.js"></script><script src="src/volare.js"></script>
+<script src="src/inspection.js"></script><script src="src/salone.js"></script>
+<script src="src/aperture.js"></script><script src="src/focus.js"></script>
+<script src="src/game.js"></script>
+</html>
+

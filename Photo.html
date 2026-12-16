@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurora 5 · Photo | Light study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1013;color:#f6f1e7;font:15px/1.45 "Segoe UI",Arial,sans-serif}
+main{width:min(94%,1480px,max(860px,calc((100svh - 212px)*1.77778)));margin:auto;padding:18px 0}
+header,.row,nav,.foot{display:flex;align-items:center;gap:20px}header,.row{justify-content:space-between}
+strong{font:italic 900 22px "Arial Black",sans-serif;letter-spacing:1.6px}
+strong i{display:inline-block;transform:skew(-26deg);width:6px;height:17px;margin:0 25px 0 6px;background:#f46432;box-shadow:8px 0 #fe8935,16px 0 #ffbc58}
+small,b,.go,.tag{font:bold 11px/1.3 Arial;letter-spacing:1.65px;text-transform:uppercase}
+small{color:#a6b0b6;padding-left:18px;border-left:1px solid #40464d;margin-left:15px;vertical-align:3px}
+a{color:inherit;text-decoration:none}a:hover{color:#ffb853}.go{background:#ffb853;color:#141618;padding:12px 19px}.go:hover{background:white;color:#141618}
+figure{position:relative;aspect-ratio:16/9;margin:17px 0 0;overflow:hidden;background:#25292c;--x:39%}
+figure>*{position:absolute}figure img{display:block;width:100%;height:100%;inset:0}
+#left{clip-path:inset(0 calc(100% - var(--x)) 0 0)}.tag{top:4%;background:#0c1116ce;padding:7px 11px;border-radius:2px}
+#past{left:2.25%}#fresh{right:2.25%;color:#ffc975}
+#rule{height:100%;width:2px;left:var(--x);transform:translateX(-50%);background:#fff;box-shadow:0 0 12px #0008}
+#rule:after{content:'‹  ›';display:grid;place-items:center;background:#fff;color:#10151a;white-space:pre;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:900 19px Arial;border-radius:50%;width:41px;height:41px;box-shadow:0 3px 11px #0005}
+input{opacity:0;cursor:ew-resize;inset:0;margin:0;width:100%;height:100%;touch-action:pan-y}
+figure:focus-within{outline:2px solid #ffb853;outline-offset:3px}
+.row{border-bottom:1px solid #303438;gap:10px}
+button{font:600 15px "Segoe UI",Arial;color:#acb4ba;padding:14px 0;background:none;border:none;border-bottom:3px solid transparent;cursor:pointer}
+button:hover{color:white}button[aria-pressed=true]{color:#ffc166;border-color:#ffae47}
+b{color:#a6b0b6}.foot{justify-content:space-between;color:#a6b0b6;font-size:14px;margin-top:13px;gap:14px}
+#full{color:#e8ebe7;white-space:nowrap}kbd{color:white;font:700 12px Arial;padding:2px 5px;border:1px solid #565b61;border-radius:3px}
+@media(max-width:830px){.hint,small{display:none}.foot{flex-wrap:wrap}nav,header{gap:12px}.go{padding:9px 11px}button{font-size:14px}strong{font-size:18px}#rule:after{width:30px;height:30px}.tag{font-size:9px;padding:5px}.row nav{width:100%;justify-content:space-between;gap:5px}header nav a:first-child{display:none}}
+</style></head><body>
+<main>
+<header><div><strong><i></i>AURORA</strong><small>Atelier &nbsp; / &nbsp; Light study</small></div>
+<nav><a href="index.html#timing">Frame times</a><a class="go" href="Aurora.html">Drive ↗</a></nav></header>
+<figure id="view">
+<img id="right" src="media/Photo-Riviera.jpg" alt="New lighting on the Vela R beside the lighthouse">
+<img id="left" src="media/Before-Riviera.jpg" alt="Original lighting at the same camera position">
+<span class="tag" id="past">Before</span><span class="tag" id="fresh">Photo</span><span id="rule"></span>
+<input id="split" type="range" value="39" aria-label="Percentage of the original image. Drag left for new lighting.">
+</figure>
+<div class="row"><nav aria-label="Camera position"><button aria-pressed="true">Riviera</button><button aria-pressed="false">Costa</button><button aria-pressed="false">Vela</button><button aria-pressed="false">Ponte</button><button aria-pressed="false">Piazza</button></nav>
+<b class="hint">Drag to compare &nbsp; ↔</b></div>
+<div class="foot"><span aria-live="polite" id="caption"></span><a id="full" href="media/Photo-Riviera.jpg">Open 1920 × 1080 ↗</a></div>
+<div class="foot"><span>Same camera and paint in both captures.</span><span>On the road &nbsp; <kbd>G</kbd> for Photo &nbsp; · &nbsp; <kbd>P</kbd> to save a PNG</span></div>
+</main>
+<script>
+const el=id=>document.getElementById(id),split=el('split'),buttons=Array.from(document.querySelectorAll('button'));
+const notes=['Follow the sky reflection across the doors and over the rear wheel.','Compare the rear glass, tail and shadow beneath the car.','Look for the highlight on the bonnet and the contrast between paint and carbon.','Look along the guardrail towards the sun and across the road surface.','Watch the light on the trees and the upper walls of the houses.'];
+function update(){
+ const x=+split.value;
+ el('view').style.setProperty('--x',x+'%');
+ el('past').hidden=x<21;el('fresh').hidden=x>79;
+ split.setAttribute('aria-valuetext',x+'% before, '+(100-x)+'% new');
+}
+split.oninput=update;
+buttons.forEach((b,i)=>b.onclick=()=>{
+ const name=b.textContent,src='media/Photo-'+name+'.jpg';
+ el('right').src=el('full').href=src;el('left').src='media/Before-'+name+'.jpg';
+ el('right').alt='New lighting · '+name;el('left').alt='Previous lighting · '+name;
+ el('caption').textContent=notes[i];
+ buttons.forEach(t=>t.setAttribute('aria-pressed',t===b));
+});
+buttons[0].click();update();
+</script></body></html>

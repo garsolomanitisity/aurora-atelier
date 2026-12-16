@@ -1,0 +1,72 @@
+[
+  {
+    "sign": -1,
+    "weight": 0,
+    "samples": 7954,
+    "minimumMM": 68.28,
+    "penetrations": {}
+  },
+  {
+    "sign": 1,
+    "weight": 0,
+    "samples": 7954,
+    "minimumMM": 68.03,
+    "penetrations": {}
+  },
+  {
+    "sign": -1,
+    "weight": 0.5,
+    "samples": 7954,
+    "minimumMM": 73.61,
+    "penetrations": {}
+  },
+  {
+    "sign": 1,
+    "weight": 0.5,
+    "samples": 7954,
+    "minimumMM": 73.57,
+    "penetrations": {}
+  },
+  {
+    "sign": -1,
+    "weight": 0.85,
+    "samples": 7954,
+    "minimumMM": 61.04,
+    "penetrations": {}
+  },
+  {
+    "sign": 1,
+    "weight": 0.85,
+    "samples": 7954,
+    "minimumMM": 61.18,
+    "penetrations": {}
+  },
+  {
+    "sign": -1,
+    "weight": 1,
+    "samples": 7954,
+    "minimumMM": 34.35,
+    "penetrations": {}
+  },
+  {
+    "sign": 1,
+    "weight": 1,
+    "samples": 7954,
+    "minimumMM": 34.39,
+    "penetrations": {}
+  },
+  {
+    "sign": -1,
+    "weight": 1.084,
+    "samples": 7954,
+    "minimumMM": 17.5,
+    "penetrations": {}
+  },
+  {
+    "sign": 1,
+    "weight": 1.084,
+    "samples": 7954,
+    "minimumMM": 17.5,
+    "penetrations": {}
+  }
+]

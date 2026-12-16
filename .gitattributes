@@ -1,0 +1,11 @@
+# Source, bundled HTML and measurements are verified by exact byte hashes.
+# Keep them byte-identical on Windows even with global autocrlf enabled.
+* -text
+*.blend binary
+*.jpg binary
+*.png binary
+*.mp4 binary
+*.zip binary
+"/Play Atelier.html" -diff
+/assets/*.js -diff
+/src/three.min.js -diff

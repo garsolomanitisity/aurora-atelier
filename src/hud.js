@@ -436,7 +436,10 @@ function menu() {
     0.7
   );
 }
+const repoStar = document.querySelector('.repo-star');
 function paintHUD() {
+  const showStar = !salone && !replay && !showMap && (paused || event?.finish || (!driving && !hideHUD));
+  if (repoStar && repoStar.hidden !== !showStar) repoStar.hidden = !showStar;
   const cursor=replay?.hidden?'none':paused||event?.finish||!driving?'':'none';
   if(document.documentElement.style.cursor!==cursor)document.documentElement.style.cursor=cursor;
   let c = player;

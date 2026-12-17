@@ -191,6 +191,19 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:400px){.links{gap:14px}.btn,.secondary{font-size:13px}.btn{padding:13px}.modes button{font-size:13px;padding:10px 7px}.filmbar a,.plain{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 .links,.files{flex-wrap:wrap}.links .secondary{white-space:nowrap}@media(max-width:740px){.intro .links{row-gap:16px}.intro .links a:last-child{flex-basis:100%}.mast{flex-wrap:wrap}.intro .eyebrow{letter-spacing:.08em;font-size:10px}.first .lead{font-size:18px}}
+
+.repo-star:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.repo-star{padding:0 12px;min-height:36px;border:1px solid #ffc06b70;border-radius:6px;background:#182025;color:#fff5e3;font:600 13px/1.1 "Segoe UI",Arial,sans-serif;white-space:nowrap;letter-spacing:0;text-decoration:none;cursor:pointer}
+.repo-star svg{color:#ffb853}
+.repo-star:hover,.repo-star:focus-visible{background:#ffbb61;border-color:#ffbb61;color:#151b20}
+.repo-star:hover svg,.repo-star:focus-visible svg{color:inherit}
+.repo-star:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:480px){.repo-star{padding:0 9px;gap:4px}.repo-label{display:none}}
+.navbar .brand,.navbar .topplay{flex-shrink:0}.site-actions{display:flex;align-items:center;gap:clamp(12px,2vw,26px)}
+@media(max-width:1100px){.navbar nav{gap:14px}.navbar .repo-label{display:none}}
+@media(max-width:825px){.navbar nav{display:none}}
+@media(min-width:481px) and (max-width:825px){.navbar .repo-label{display:inline}}
+@media(max-width:400px){.navbar{gap:6px;width:94%}.navbar .brand{font-size:14px}.navbar .topplay{font-size:13px}.topplay span{display:none}.site-actions{gap:10px}}
 </style>
 </head>
 <body>
@@ -198,7 +211,7 @@ body:has(dialog[open]){overflow:hidden}
 <header><div class="wrap navbar">
  <a class="brand" href="#top" aria-label="Aurora 5"><i aria-hidden="true"></i>AURORA<sup>05</sup></a>
  <nav aria-label="Sections"><a href="#drive">Drive</a><a href="#routes">Routes</a><a href="#screen">Films</a><a href="#studio">Garage</a><a href="#timing">Performance</a></nav>
- <a class="topplay" href="Aurora.html">Play now <span aria-hidden="true">↗</span></a>
+ <div class="site-actions"><a class="repo-star" href="https://github.com/thefuturrjfhejh/aurora-atelier" target="_blank" rel="noopener noreferrer" aria-label="Star Aurora on GitHub (opens in a new tab)" title="Star Aurora on GitHub"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.6 15.12 8l7.08 1-5.12 5 1.21 7.05L12 17.72l-6.29 3.33L6.92 14 1.8 9l7.08-1Z"/></svg><span>Star<span class="repo-label"> on GitHub</span></span></a><a class="topplay" href="Aurora.html">Play now <span aria-hidden="true">↗</span></a></div>
 </div></header>
 <main id="top">
 <section class="cover" aria-label="Aurora 5">

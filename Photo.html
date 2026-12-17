@@ -46,10 +46,19 @@ button:hover{color:white}button[aria-pressed=true]{color:#ffc166;border-color:#f
 b{color:#a6b0b6}.foot{justify-content:space-between;color:#a6b0b6;font-size:14px;margin-top:13px;gap:14px}
 #full{color:#e8ebe7;white-space:nowrap}kbd{color:white;font:700 12px Arial;padding:2px 5px;border:1px solid #565b61;border-radius:3px}
 @media(max-width:830px){.hint,small{display:none}.foot{flex-wrap:wrap}nav,header{gap:12px}.go{padding:9px 11px}button{font-size:14px}strong{font-size:18px}#rule:after{width:30px;height:30px}.tag{font-size:9px;padding:5px}.row nav{width:100%;justify-content:space-between;gap:5px}header nav a:first-child{display:none}}
+
+.repo-star:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.repo-star{padding:0 12px;min-height:36px;border:1px solid #ffc06b70;border-radius:6px;background:#182025;color:#fff5e3;font:600 13px/1.1 "Segoe UI",Arial,sans-serif;white-space:nowrap;letter-spacing:0;text-decoration:none;cursor:pointer}
+.repo-star svg{color:#ffb853}
+.repo-star:hover,.repo-star:focus-visible{background:#ffbb61;border-color:#ffbb61;color:#151b20}
+.repo-star:hover svg,.repo-star:focus-visible svg{color:inherit}
+.repo-star:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:480px){.repo-star{padding:0 9px;gap:4px}.repo-label{display:none}}
+@media(max-width:390px){header,header nav{gap:7px}header strong{font-size:15px}.go{padding:10px 7px;letter-spacing:1px}}
 </style></head><body>
 <main>
 <header><div><strong><i></i>AURORA</strong><small>Atelier &nbsp; / &nbsp; Light study</small></div>
-<nav><a href="index.html#timing">Frame times</a><a class="go" href="Aurora.html">Drive ↗</a></nav></header>
+<nav><a href="index.html#timing">Frame times</a><a class="repo-star" href="https://github.com/thefuturrjfhejh/aurora-atelier" target="_blank" rel="noopener noreferrer" aria-label="Star Aurora on GitHub (opens in a new tab)" title="Star Aurora on GitHub"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.6 15.12 8l7.08 1-5.12 5 1.21 7.05L12 17.72l-6.29 3.33L6.92 14 1.8 9l7.08-1Z"/></svg><span>Star<span class="repo-label"> on GitHub</span></span></a><a class="go" href="Aurora.html">Drive ↗</a></nav></header>
 <figure id="view">
 <img id="right" src="media/Photo-Riviera.jpg" alt="New lighting on the Vela R beside the lighthouse">
 <img id="left" src="media/Before-Riviera.jpg" alt="Original lighting at the same camera position">

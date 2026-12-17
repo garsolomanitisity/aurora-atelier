@@ -629,6 +629,17 @@ async function mainGame() {
   });
   window.addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    // Tab opens the map. Shift+Tab reaches the GitHub link while parked.
+    if (e.code === 'Tab' && e.shiftKey && repoStar && !repoStar.hidden) {
+      e.preventDefault();
+      repoStar.focus();
+      return;
+    }
+    if (e.target === repoStar) {
+      if (e.code === 'Enter') return;
+      repoStar.blur();
+      if (e.code === 'Escape') return;
+    }
     if (e.code === 'Space' || e.code === 'Backspace' || e.code === 'Tab' || e.code.startsWith('Arrow')) e.preventDefault();
     if(e.repeat&&!(salone&&/^(Key[AD]|Equal|Minus)$/.test(e.code))&&!(replay&&/^(ArrowLeft|ArrowRight|Key[WASD])$/.test(e.code)))return;
     keys.add(e.code);
@@ -666,6 +677,7 @@ async function mainGame() {
     }
   });
   window.addEventListener('pointerdown', (e) => {
+    if (e.composedPath().includes(repoStar)) return;
     if(salone){standPoint(e,true);return;}
     if(!driving&&!paused&&player.q.strip&&e.clientY*H/innerHeight>H-97&&abs(e.clientX*W/innerWidth-W/2+33)<77){enterStand();return;}
     if(replay){scrubReplay(e,true);return;}

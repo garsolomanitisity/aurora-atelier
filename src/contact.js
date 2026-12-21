@@ -65,6 +65,13 @@ function crashEvent(c,force,kind,dx,dz,nx,nz,tripSpeed=0,vertical=false){
   let weight=clamp((force-1.2)/16);
   c.impact=max(c.impact,weight);
   if(c.shock>0&&force<max(4,c.lastForce*.8))return;
+  // Arcade severity uses normal closing speed. Soft props cannot end a run.
+  const solid=!['water','cone','tire','crate','wood'].includes(kind);
+  const severity=solid ? force*(kind==='landing' ? .82 : 1) : 0;
+  if(severity>=21 && typeof player!=='undefined' && c===player){
+    c.wreckForce=max(c.wreckForce||0,severity);
+    c.wreck=severity>=31 ? 2 : max(c.wreck||0,1);
+  }
   c.shock=.145;c.lastForce=force;
   let side=dx*cos(c.h)+dz*sin(c.h),front=dx*sin(c.h)-dz*cos(c.h);
   c.kick=clamp(c.kick+weight,-1,1);
@@ -76,13 +83,13 @@ function crashEvent(c,force,kind,dx,dz,nx,nz,tripSpeed=0,vertical=false){
     c.rollRate+=clamp(side*force*.058,-2.17,2.17);
     // A hard lateral trip at a solid obstacle can tip the car about its sill.
     let lateral=nx*cos(c.h)+nz*sin(c.h);
-    if(!c.turnOver&&!c.roof&&tripSpeed>12&&abs(lateral)*force>17.8&&abs(front)<1.83){
-      c.turnOver=1;c.barrelRate=Math.sign(lateral)*min(8.2,force*.235);
+    if(!c.turnOver&&!c.roof&&solid&&tripSpeed>9&&abs(lateral)*force>13&&abs(front)<2.1){
+      c.turnOver=1;c.barrelRate=Math.sign(lateral)*min(11,force*.36);
     }
   }
   c.strike={kind,force,x:c.x+dx,z:c.z+dz,y:c.y+.43,nx,nz,side,front,id:++c.strikes};
   if(kind==='landing'||kind==='water'||kind==='cone'||kind==='tire'||force<4.4)return;
-  let amt=clamp((force-4.4)/28)*(kind==='crate'?.216:1);
+  let amt=clamp((force-4.4)/16)*(kind==='crate'?.216:1);
   if(amt<=0)return;
   // Per-zone plastic work. The fast side of a glancing contact carries
   // most of the load. Independent impacts accumulate work, not fold length.
@@ -97,6 +104,10 @@ function crashEvent(c,force,kind,dx,dz,nx,nz,tripSpeed=0,vertical=false){
       const lateral=amt*smooth((1.57-abs(front))/.815)*.65;
       c.dents[2+i]=min(1,hypot(c.dents[2+i],lateral));
     }
+  }
+  if(severity>18 && row!==2){
+    // Transfer heavy end loads into the adjacent sills.
+    for(let i=0;i<2;i++)c.dents[2+i]=min(1,hypot(c.dents[2+i],clamp((severity-18)/20)*c.dents[row+i]*.83));
   }
   c.revision++;
 }

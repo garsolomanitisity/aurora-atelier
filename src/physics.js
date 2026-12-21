@@ -31,6 +31,7 @@ function vehicle(s = 0, t = 1.85, id = 0) {
     brake: 0,
     gas: 0,
     impact: 0,
+    wreck: 0, wreckForce: 0,
     hit: 0,
     q: nearest(p.x, p.z),
     safe: [s, t, id],
@@ -63,6 +64,7 @@ function wheelWear(c,i){return smooth((c.dents[i]-.45)/.55);}
 function stepCar(c, dt, input, movingContact = null, film = 0) {
   let { gas = 0, brake = 0, steer = 0, hand = false } = input;
   const modeDrive=input.handling??1,free=modeDrive!==0,drift=modeDrive===2;
+  if(c.wreck){gas=steer=0;brake=hand=false;}
   if(c.roof||(c.turnOver&&!c.air)){gas=steer=0;brake=hand=false;}
   c.supported=max(0,c.supported-dt);c.roofRide=max(0,c.roofRide-dt);
   c.impact=max(0,c.impact-dt*3);
@@ -253,7 +255,7 @@ function stepCar(c, dt, input, movingContact = null, film = 0) {
     // Longitudinal resistance, gravity and tire work. Grip cannot create
     // thrust while the wheels are disconnected from the pavement.
     let slope=c.groundPitch,grade=9.81*sin(slope)*clamp(c.load||1,.19,2.5);
-    let roll=(dirt?.59:.24)+(!gas&&!brake?.41:0);
+    let roll=(c.wreck?6:0)+(dirt?.59:.24)+(!gas&&!brake?.41:0);
     let drag=.000955*v*sp+v*(dirt?.078:.012)+Math.sign(v)*min(sp/dt,roll);
     drag+=.000464*v*sp*wingStop;
     if(wear)drag+=(lf+rf+lr+rr)*.019*v;

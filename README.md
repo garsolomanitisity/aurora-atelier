@@ -1,10 +1,10 @@
-# Aurora 5 · Crash edition
+# Aurora 5 · Flight and water driving
 
-[Download this fork](https://github.com/garsolomanitisity/aurora-atelier/archive/refs/heads/main.zip), extract the entire ZIP and open **Aurora.html** in a desktop browser with WebGL 2. The standalone Play Atelier.html and links in the original guide below still run the original game. Run `node bundle.cjs` to rebuild the standalone version locally.
+[Download the fork](https://github.com/garsolomanitisity/aurora-atelier/archive/refs/heads/main.zip), extract the whole ZIP and open **Aurora.html**. The prebuilt standalone file and original links below still run the upstream game. Use `node bundle.cjs` to rebuild locally.
 
-Solid impacts crush panels earlier and hard side hits can roll the car. At 21 m/s equivalent impact speed the car loses power. At 31 m/s the driver is declared dead. These are arcade thresholds based on contact speed, with a discount for landings. Speedometer readings alone do not determine the outcome. Cones and other soft props are exempt.
+In free drive with no route active, press **backtick** (above Tab on US keyboards) to toggle noclip. W/S fly forward and backward, A/D turn, Space climbs and Shift descends. Release movement keys to hover. Toggle off to restore gravity. R recovers the car if you exit inside scenery.
 
-Press **R** to recover in free drive or restart a wrecked run. On-the-spot repairs cannot revive a wreck.
+Drive onto the sea directly or fly over it and switch off noclip. Water supports the tires automatically. Original world limits and landing damage still apply.
 
 ---
 

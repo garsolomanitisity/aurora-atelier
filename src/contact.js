@@ -65,13 +65,6 @@ function crashEvent(c,force,kind,dx,dz,nx,nz,tripSpeed=0,vertical=false){
   let weight=clamp((force-1.2)/16);
   c.impact=max(c.impact,weight);
   if(c.shock>0&&force<max(4,c.lastForce*.8))return;
-  // Arcade severity uses normal closing speed. Soft props cannot end a run.
-  const solid=!['water','cone','tire','crate','wood'].includes(kind);
-  const severity=solid ? force*(kind==='landing' ? .82 : 1) : 0;
-  if(severity>=21 && typeof player!=='undefined' && c===player){
-    c.wreckForce=max(c.wreckForce||0,severity);
-    c.wreck=severity>=31 ? 2 : max(c.wreck||0,1);
-  }
   c.shock=.145;c.lastForce=force;
   let side=dx*cos(c.h)+dz*sin(c.h),front=dx*sin(c.h)-dz*cos(c.h);
   c.kick=clamp(c.kick+weight,-1,1);
@@ -83,13 +76,13 @@ function crashEvent(c,force,kind,dx,dz,nx,nz,tripSpeed=0,vertical=false){
     c.rollRate+=clamp(side*force*.058,-2.17,2.17);
     // A hard lateral trip at a solid obstacle can tip the car about its sill.
     let lateral=nx*cos(c.h)+nz*sin(c.h);
-    if(!c.turnOver&&!c.roof&&solid&&tripSpeed>9&&abs(lateral)*force>13&&abs(front)<2.1){
-      c.turnOver=1;c.barrelRate=Math.sign(lateral)*min(11,force*.36);
+    if(!c.turnOver&&!c.roof&&tripSpeed>12&&abs(lateral)*force>17.8&&abs(front)<1.83){
+      c.turnOver=1;c.barrelRate=Math.sign(lateral)*min(8.2,force*.235);
     }
   }
   c.strike={kind,force,x:c.x+dx,z:c.z+dz,y:c.y+.43,nx,nz,side,front,id:++c.strikes};
   if(kind==='landing'||kind==='water'||kind==='cone'||kind==='tire'||force<4.4)return;
-  let amt=clamp((force-4.4)/16)*(kind==='crate'?.216:1);
+  let amt=clamp((force-4.4)/28)*(kind==='crate'?.216:1);
   if(amt<=0)return;
   // Per-zone plastic work. The fast side of a glancing contact carries
   // most of the load. Independent impacts accumulate work, not fold length.
@@ -104,10 +97,6 @@ function crashEvent(c,force,kind,dx,dz,nx,nz,tripSpeed=0,vertical=false){
       const lateral=amt*smooth((1.57-abs(front))/.815)*.65;
       c.dents[2+i]=min(1,hypot(c.dents[2+i],lateral));
     }
-  }
-  if(severity>18 && row!==2){
-    // Transfer heavy end loads into the adjacent sills.
-    for(let i=0;i<2;i++)c.dents[2+i]=min(1,hypot(c.dents[2+i],clamp((severity-18)/20)*c.dents[row+i]*.83));
   }
   c.revision++;
 }
@@ -230,8 +219,10 @@ function limitRegion(c,dt){
 // drops away. In the shallows the car sinks a little and pushes a bow wave.
 // A gradient at the last wet contact prevents endless driving out to sea.
 function resolveTerrain(c,dt,oldX,oldZ,dirt,accel,v){
+  // Keep the ocean renderer at zero. Support the player just above it.
+  const seaDeck=typeof player!=='undefined' && c===player ? .035 : -Infinity;
   let fx=sin(c.h),fz=-cos(c.h),rx=-fz,rz=fx;
-  let q=nearest(c.x,c.z),floorY=terrainHeight(c.x,c.z,q,c.y);
+  let q=nearest(c.x,c.z),floorY=max(seaDeck,terrainHeight(c.x,c.z,q,c.y));
   let step=hypot(c.x-oldX,c.z-oldZ);
   if(floorY>c.y+max(.26,step*.84+.072)&&q.d>4.87){
     let dx=groundY(c.x-.83,c.z)-groundY(c.x+.83,c.z),
@@ -241,10 +232,10 @@ function resolveTerrain(c,dt,oldX,oldZ,dirt,accel,v){
     if(penetration<-.00001){
       c.x-=nx*penetration;c.z-=nz*penetration;
       impact(c,nx,nz,-nx*1.63,-nz*1.63,'stone');
-      q=nearest(c.x,c.z);floorY=terrainHeight(c.x,c.z,q,c.y);
+      q=nearest(c.x,c.z);floorY=max(seaDeck,terrainHeight(c.x,c.z,q,c.y));
     }
     if(floorY>c.y+max(.3,step+.09)){
-      c.x=oldX;c.z=oldZ;q=c.q;floorY=terrainHeight(c.x,c.z,q,c.y);
+      c.x=oldX;c.z=oldZ;q=c.q;floorY=max(seaDeck,terrainHeight(c.x,c.z,q,c.y));
       if(hypot(c.vx,c.vz)>.2){
         let dir=atan2(c.vx,c.vz);impact(c,-sin(dir),-cos(dir));
       }
@@ -267,6 +258,7 @@ function resolveTerrain(c,dt,oldX,oldZ,dirt,accel,v){
       if(normal<0){c.vx-=normal*nx;c.vz-=normal*nz;}
     }
   }else if(floorY>-.28)c.beach=null;
+  c.onSea=floorY===seaDeck;
   let wet=floorY<.023&&c.y<.19;
   let surfaceY=max(-.203,floorY);
   if(wet){
@@ -311,8 +303,8 @@ function resolveTerrain(c,dt,oldX,oldZ,dirt,accel,v){
     const f=axleArm[i],r=trackArm[i],along=f*cy-r*sy*sr;
     const x=c.x+fx*along+rx*r*cr,z=c.z+fz*along+rz*r*cr;
     const patch=nearest(x,z);
-    const h=clamp(terrainHeight(x,z,patch,surfaceY),max(surfaceY-1.48,-.205),surfaceY+1.46);
-    c.footing[i]=onLoose(patch)?(dirtRoad(patch.id)&&patch.d<4.22?.81:.59):1;
+    const h=clamp(max(seaDeck,terrainHeight(x,z,patch,surfaceY)),max(surfaceY-1.48,-.205),surfaceY+1.46);
+    c.footing[i]=h>seaDeck&&onLoose(patch)?(dirtRoad(patch.id)&&patch.d<4.22?.81:.59):1;
     const speed=first?0:clamp((h-heights[i])/dt,-max(4,c.speed*.85),max(4,c.speed*.85));
     c.patchVy[i]=speed;heights[i]=h;
     oldGround+=.25*h;

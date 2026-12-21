@@ -437,19 +437,7 @@ function menu() {
   );
 }
 const repoStar = document.querySelector('.repo-star');
-let wreckBanner;
 function paintHUD() {
-  const wreckVisible=player.wreck && !salone && !replay && !paused && !showMap;
-  if(wreckVisible){
-    if(!wreckBanner){
-      wreckBanner=document.createElement('div');
-      wreckBanner.style.cssText='position:fixed;z-index:100;top:15%;left:50%;transform:translateX(-50%);background:#150e0eef;border-left:5px solid #ff472b;color:white;padding:14px 24px;font:700 clamp(13px,2vw,24px) system-ui;letter-spacing:.08em;text-align:center;pointer-events:none;white-space:pre-line';
-      document.body.appendChild(wreckBanner);
-    }
-    const label=(player.wreck===2?'FATAL IMPACT':'ENGINE DESTROYED')+'  /  '+Math.round(player.wreckForce*3.6)+' km/h equivalent\nR  ·  '+(event||trip?'Restart run':'Recover');
-    if(wreckBanner.textContent!==label)wreckBanner.textContent=label;
-  }
-  if(wreckBanner)wreckBanner.hidden=!wreckVisible;
   const showStar = !salone && !replay && !showMap && (paused || event?.finish || (!driving && !hideHUD));
   if (repoStar && repoStar.hidden !== !showStar) repoStar.hidden = !showStar;
   const cursor=replay?.hidden?'none':paused||event?.finish||!driving?'':'none';

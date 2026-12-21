@@ -173,7 +173,6 @@ function fitBodyDamage(body,sculpted=false){
   };
 }
 function repairInPlace(c,notify=true){
-  if(c.wreck && notify){say("Beyond repair   /   R to restart");return;}
   c.dents.fill(0);c.abrasion=null;c.revision++;c.coach=null;c.damageMask=0;c.clink=null;
   if(c===player)displayLooseParts(c);
   c.impact=c.kick=c.grind=0;
@@ -269,10 +268,10 @@ function scatter(contact,c,count,drag=false){
   let range=(k)=>k*(2*fxRandom()-1);
   for(let j=0;j<count;j++){
     let a=fragments[shardCursor++%fragments.length];
-    const car=kind==='vehicle'||(!drag&&!wet&&!wood&&contact.force>13);
+    const car=kind==='vehicle';
     const glass=car&&j%3===1,trim=car&&j%3===2;
     const hot=!glass&&!trim&&!wet&&!wood&&(steel||fxRandom()>.78);
-    let u=load*(.74+fxRandom()*12),v=range(13)*load;
+    let u=load*(.74+fxRandom()*7.5),v=range(8)*load;
     // A broad bumper impact sheds fragments at both lamp corners.
     // Hitting a sill or a narrow corner has one smaller source.
     let side=car&&abs(contact.front)>1.68&&abs(contact.side)<.41?(j%2?1:-1):0;
@@ -295,7 +294,7 @@ function crashEffects(c,dt){
   rubTime-=dt;
   if(e&&lastStrike!==e){
     lastStrike=e;
-    if(e.kind!=='landing'&&e.kind!=='cone'&&e.kind!=='tire'&&e.force>2.57)scatter(e,c,min(150,round(6+e.force*6.2)));
+    if(e.kind!=='landing'&&e.kind!=='cone'&&e.kind!=='tire'&&e.force>2.57)scatter(e,c,min(78,round(6+e.force*3.8)));
     let n=e.kind==='water'?7:e.kind==='vehicle'?9:e.force>9?4:1;
     // Short vibration for controllers that expose the standard dual motor.
     if(pad?.vibrationActuator?.playEffect&&!window.runQA&&e.force>4){

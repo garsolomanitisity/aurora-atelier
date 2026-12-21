@@ -199,16 +199,50 @@ function input() {
   };
 }
 let lastJump=null,jumpBest=+readSave('airBest',0)||0;
+function toggleFlight(c){
+  c.noclip=!c.noclip;
+  c.q=nearest(c.x,c.z);
+  const deck=max(.035,terrainHeight(c.x,c.z,c.q,c.y));
+  c.y=max(c.y,deck+(c.noclip?.55:.05));
+  c.initializedGround=false;
+  c.wet=c.turnOver=c.roof=false;
+  c.beach=null;
+  c.barrel=c.barrelRate=c.roll=c.pitch=c.rollRate=c.pitchRate=c.tilt=0;
+  c.vy=c.w=c.slip=c.grind=c.pedal=c.gas=0;
+  c.air=.01;
+  c.onSea=deck===.035;
+  say(c.noclip?'NOCLIP   /   Space up   Shift down   ` exit':'Driving   /   Water enabled',3);
+}
+function flyCar(c,dt,input){
+  c.h+=input.steer*dt*2.1;
+  const forward=(input.gas-input.brake)*56;
+  const lift=Number(input.hand||false)-Number(keys.has('ShiftLeft')||keys.has('ShiftRight'));
+  c.vx=sin(c.h)*forward;
+  c.vz=-cos(c.h)*forward;
+  c.vy=lift*25;
+  c.speed=abs(forward);
+  // Stay within the terrain lookup bounds while ignoring all obstacles.
+  c.x=clamp(c.x+c.vx*dt,-949,240);
+  c.z=clamp(c.z+c.vz*dt,-1049,1049);
+  c.y=clamp(c.y+c.vy*dt,-50,500);
+  c.q=nearest(c.x,c.z);
+  c.air=.01;
+  c.clearance=max(0,c.y-max(.035,terrainHeight(c.x,c.z,c.q,c.y)));
+}
 function physics(dt, controls) {
   acc += dt;
   while (acc >= 1 / 120) {
     let flying=player.air;
     player.swatch=bodyCoats[colorIndex];
     controls.wear=mechanical&&!event&&player.spec!==2;
+    if(player.noclip && (event||trip))toggleFlight(player);
+    if(player.noclip)flyCar(player,1/120,controls);
+    else {
     stepEvent(1 / 120, controls);
     if(!event&&unit)stepUnit(player,1/120,surfaceWater);
     if(!event)moveItems(player,1/120);
     if(!event)tickSkills(player,flying,1/120);
+    }
     stepHardware(player,1/120);
     acc -= 1 / 120;
     simTime += 1 / 120;
@@ -488,6 +522,10 @@ function command(code) {
     return;
   }
   switch (code) {
+    case 'Backquote':
+      if(event||trip)say('Noclip requires free drive without a route');
+      else toggleFlight(player);
+      break;
     case 'Digit1':
     case 'Digit2':
     case 'Digit3':

@@ -173,7 +173,6 @@ function stepEvent(dt, controls) {
   let nearby=!event&&density>0;
   if(nearby)driveTraffic(dt,player);
   stepCar(player, dt, controls,nearby?contactTraffic:null,event?0:surfaceWater);
-  if(player.wreck)return; // Keep the wreck moving, suspend scoring and gates.
   if (!event){if(trip)advanceTrip(player,simTime+dt);return;}
   let e = event;
   e.time += dt;
@@ -215,7 +214,6 @@ function stepEvent(dt, controls) {
   if (e.flash) e.flash = max(0, e.flash - dt);
 }
 function resetCar() {
-  if(player.wreck && (event||trip)){restart();return;}
   if(!event&&!trip&&player.q.strip&&player.launchId>=0){goVolare(player.launchId);return;}
   if (event) {
     let e = event,

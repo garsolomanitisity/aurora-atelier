@@ -1,3 +1,13 @@
+# Aurora 5 · Crash edition
+
+[Download this fork](https://github.com/garsolomanitisity/aurora-atelier/archive/refs/heads/main.zip), extract the entire ZIP and open **Aurora.html** in a desktop browser with WebGL 2. The standalone Play Atelier.html and links in the original guide below still run the original game. Run `node bundle.cjs` to rebuild the standalone version locally.
+
+Solid impacts crush panels earlier and hard side hits can roll the car. At 21 m/s equivalent impact speed the car loses power. At 31 m/s the driver is declared dead. These are arcade thresholds based on contact speed, with a discount for landings. Speedometer readings alone do not determine the outcome. Cones and other soft props are exempt.
+
+Press **R** to recover in free drive or restart a wrecked run. On-the-spot repairs cannot revive a wreck.
+
+---
+
 <a href="https://thefuturrjfhejh.github.io/aurora-atelier/"><img src="media/cover.png" width="100%" alt="Aurora 5 · Atelier — the Vela R at Costa di Sole, by sad albert"></a>
 
 <div align="center">
